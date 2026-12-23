@@ -43,11 +43,11 @@ Use `Glidara.prev()`, `Glidara.next()`, `Glidara.goto(2)`, `Glidara.zoom(2)` and
 
 ## npm
 
-After the first release, install the package with `npm install @mobidevices/glidara`. With a bundler, import it in your browser entry point.
+After the first release, install the package with `npm install @vadizar/glidara`. With a bundler, import it in your browser entry point.
 
 ```js
-import Glidara from '@mobidevices/glidara'
-import '@mobidevices/glidara/glidara.css'
+import Glidara from '@vadizar/glidara'
+import '@vadizar/glidara/glidara.css'
 
 Glidara.init()
 ```

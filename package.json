@@ -1,5 +1,5 @@
 {
-    "name": "@mobidevices/glidara",
+    "name": "@vadizar/glidara",
     "version": "0.1.0",
     "description": "A lightweight image gallery with native-feeling gestures.",
     "type": "module",
