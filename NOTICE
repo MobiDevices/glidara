@@ -1,0 +1,9 @@
+Glidara.js
+A lightweight image gallery with native-feeling gestures.
+
+Original code by Thomas Wilkerling
+Copyright 2019 Nextapps GmbH
+Apache License 2.0 (see LICENSE)
+
+MobiDevices modified the original gallery, including its rendering, gesture
+handling, controls, styles, accessibility, media loading and browser integration.

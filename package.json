@@ -1,0 +1,45 @@
+{
+    "name": "@mobidevices/glidara",
+    "version": "0.1.0",
+    "description": "A lightweight image gallery with native-feeling gestures.",
+    "type": "module",
+    "license": "Apache-2.0",
+    "author": {
+        "name": "MobiDevices",
+        "url": "https://mobidevices.com/"
+    },
+    "homepage": "https://github.com/MobiDevices/glidara#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/MobiDevices/glidara.git"
+    },
+    "bugs": {
+        "url": "https://github.com/MobiDevices/glidara/issues"
+    },
+    "keywords": [
+        "gallery",
+        "lightbox",
+        "photo-viewer",
+        "touch",
+        "swipe",
+        "zoom"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "exports": {
+        ".": "./glidara.js",
+        "./glidara.css": "./glidara.css"
+    },
+    "files": [
+        "glidara.js",
+        "glidara.css",
+        "core",
+        "dom",
+        "interaction",
+        "media",
+        "options",
+        "panes",
+        "NOTICE"
+    ]
+}
