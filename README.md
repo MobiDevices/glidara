@@ -8,7 +8,7 @@ A lightweight photo viewer from [MobiDevices.com](https://mobidevices.com/) with
 - **Zoom and pan.** Pinch or double-tap to zoom around the gesture, then drag to explore. Keep dragging past the edge of a zoomed photo to reveal its neighbor. Swipe down at fit size or pinch inward past fit size to close.
 - **Limited image loading.** The viewer reuses five slide slots regardless of gallery size. By default it preloads neighboring photos and the first and last photos. It supports `srcset` and `sizes`, the source selected in a `<picture>`, and resolution-specific URLs chosen for the viewport and pixel density.
 - **Built-in controls.** Navigate with on-screen arrows or the keyboard. The viewer includes a photo counter, captions, loading and error indicators, zoom controls, an actual-size toggle, image download, and fullscreen where supported. Controls can hide automatically or be configured per gallery or image.
-- **Modal behavior.** A native dialog opens above page content, including ads. It locks background scrolling, keeps keyboard focus in the viewer, announces slide changes, and restores focus on close. Escape and the browser Back button also dismiss it.
+- **Modal behavior.** The viewer locks background scrolling, keeps keyboard focus inside the dialog, announces slide changes, and restores focus on close. Escape and the browser Back button also dismiss it.
 - **No runtime dependencies.** Use the ES module and stylesheet directly in the browser or import them from the local package with a bundler.
 
 ## HTML
