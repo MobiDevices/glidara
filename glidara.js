@@ -17,7 +17,7 @@ import {
 
 import { buildGallery, clearAllPanes, preloadPaneMedia } from './media/gallery.js'
 import { disposeSlideMedia, mountImage } from './media/runtime.js'
-import { autofit, disableAutofit, isZoomed, updateMediaViewport, updatePanel, zoomOrigin } from './interaction/viewport.js'
+import { autofit, disableAutofit, isZoomed, maxZoom, syncZoomControls, updateMediaViewport, updatePanel, zoomOrigin } from './interaction/viewport.js'
 import { bindInteractions, closeDuration, finishDismiss, updateDismiss } from './interaction/pointer.js'
 
 import { parseOptionValue, resolveOptionState, setupSelectors } from './options/index.js'
@@ -446,6 +446,7 @@ function handleMediaError(element) {
     disposeSlideMedia(element)
     if (dom.media === element) {
         dom.media = null
+        syncZoomControls()
         dom.spinner.classList.add('error')
         dom.spinner.classList.remove('spin')
     }
@@ -478,6 +479,7 @@ function initSlide(panel, sliding) {
         },
     })
 
+    syncZoomControls()
     spinner || dom.media.style.setProperty('visibility', 'visible')
 }
 
@@ -1185,11 +1187,11 @@ export function zoom(factor, point, origin, animate = !point) {
         flushPaneBuffer()
     }
 
-    const maxZoom = 50
     const minZoomStep = 0.000001
     const anchor = origin || zoomOrigin(point)
 
     viewState.scale = factor > 1 + minZoomStep ? Math.min(maxZoom, factor) : 1
+    syncZoomControls()
     const transition = animate ? 'transform 240ms cubic-bezier(.22,.75,.32,1)' : 'none'
     dom.media.style.setProperty('transition', transition)
     dom.panel.style.setProperty('transition', transition)

@@ -1,8 +1,16 @@
-import { dom, uiState, viewState } from '../core/state.js'
+import { controlsDom, dom, uiState, viewState } from '../core/state.js'
 import { toggleAnimation } from '../dom/helper.js'
+
+export const maxZoom = 50
 
 export function isZoomed() {
     return viewState.scale > 1 || uiState.toggleAutofit
+}
+
+export function syncZoomControls() {
+    const canZoom = !!dom.media && viewState.mediaW > 0
+    controlsDom['zoom-in'].toggleAttribute('disabled', !canZoom || viewState.scale >= maxZoom)
+    controlsDom['zoom-out'].toggleAttribute('disabled', !canZoom || !isZoomed())
 }
 
 function panLimit(size, viewport) {
@@ -19,6 +27,7 @@ export function updateMediaViewport() {
         mediaH: dom.media.clientHeight,
         mediaW: dom.media.clientWidth,
     })
+    syncZoomControls()
 }
 
 export function updatePanel(x = 0, y = 0) {

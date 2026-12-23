@@ -110,8 +110,13 @@ export function bindInteractions(track, { autohide, close, menu, swipe, finishSw
                 state.mode = 'swipe'
             } else if (isZoomed()) {
                 state.mode = 'pan'
+            } else if (dy > Math.abs(dx)) {
+                state.mode = 'dismiss'
+            } else if (galleryState.slideCount <= 1) {
+                state.mode = 'ignore'
             } else {
-                state.mode = dy > Math.abs(dx) ? 'dismiss' : 'ignore'
+                // Let an upward start turn into a horizontal drag.
+                return
             }
         }
 

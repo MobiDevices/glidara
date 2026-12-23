@@ -170,11 +170,14 @@ dialog#glidara {
     will-change: transform
 }
 
+.gld-header, .gld-footer, #glidara :is(.gld-next, .gld-prev) {
+    background-color: rgba(0, 0, 0, .45)
+}
+
 .gld-header {
     width: 100%;
     height: 50px;
     text-align: right;
-    background-color: rgba(0, 0, 0, .45);
     transform: translateY(-100px);
     transition: transform .35s ease;
     will-change: transform
@@ -203,7 +206,6 @@ dialog#glidara {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, .45);
     line-height: 20px;
     padding: 20px 20px 0;
     padding-bottom: env(safe-area-inset-bottom, 0);
@@ -272,14 +274,17 @@ dialog#glidara {
     top: 50%;
     width: 50px;
     height: 50px;
-    opacity: .65;
-    background-color: rgba(0, 0, 0, .45);
     border-radius: 100%;
     cursor: pointer;
     translate: 0 -50%;
     transform: translateX(-100px);
     background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+PHN2ZyBmaWxsPSJub25lIiBoZWlnaHQ9IjI0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cG9seWxpbmUgcG9pbnRzPSIxNSAxOCA5IDEyIDE1IDYiLz48L3N2Zz4=);
     background-size: 30px
+}
+
+#glidara .gld-header button:disabled {
+    opacity: .25;
+    cursor: default
 }
 
 .gld-prev {
@@ -306,7 +311,7 @@ dialog#glidara {
         transition: opacity .2s ease
     }
 
-    .gld-next:hover, .gld-page ~ button:hover, .gld-prev:hover {
+    .gld-page ~ button:enabled:hover {
         opacity: 1
     }
 }
